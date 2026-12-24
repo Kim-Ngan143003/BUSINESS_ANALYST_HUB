@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T14:13:24.410Z",
+  "generatedAt": "2026-12-24T16:35:56.316Z",
   "count": 38,
   "lessons": [
     {
@@ -1166,6 +1166,252 @@
       "file": "content/lessons/thuc-hanh/th-12-truy-vet-rtm.md",
       "updated": "2026-12-24",
       "words": 1186
+    }
+  ],
+  "interviews": [
+    {
+      "id": "pv-01",
+      "title": "Vai trò BA và kiến thức nền tảng",
+      "topic": "Nền tảng BA",
+      "level": "Cơ bản",
+      "order": 1,
+      "summary": "Những câu mở đầu gần như buổi phỏng vấn BA nào cũng có - BA là gì, khác PO và PM ra sao, BABOK, verify và validate, BA làm gì trong Agile.",
+      "sources": [
+        "BABOK",
+        "Scrum",
+        "Agile"
+      ],
+      "related": [
+        "lt-01",
+        "lt-02",
+        "lt-03"
+      ],
+      "count": 8,
+      "kinds": {
+        "Kiến thức": 8
+      },
+      "file": "content/interview/pv-01-nen-tang-ba.md",
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "pv-02",
+      "title": "Tiếp nhận, thu thập và phân tích yêu cầu",
+      "topic": "Yêu cầu",
+      "level": "Cơ bản",
+      "order": 2,
+      "summary": "Câu hỏi về cách làm việc với bên liên quan, kỹ thuật thu thập yêu cầu, phân loại yêu cầu, yêu cầu phi chức năng, cách viết một yêu cầu tốt và quy tắc nghiệp vụ.",
+      "sources": [
+        "BABOK",
+        "ISO"
+      ],
+      "related": [
+        "lt-04",
+        "lt-05",
+        "lt-06",
+        "lt-07",
+        "lt-19"
+      ],
+      "count": 9,
+      "kinds": {
+        "Kiến thức": 6,
+        "Tình huống": 3
+      },
+      "file": "content/interview/pv-02-thu-thap-phan-tich-yeu-cau.md",
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "pv-03",
+      "title": "Tài liệu yêu cầu: BRD, SRS, FSD, Use case, User story",
+      "topic": "Tài liệu",
+      "level": "Trung cấp",
+      "order": 3,
+      "summary": "Nhóm câu hỏi xuất hiện thẳng trong JD \"xây dựng FSD, User Story, Use Case\" - phân biệt các loại tài liệu, cấu trúc từng loại, cách viết acceptance criteria, cách đặc tả màn hình và cập nhật tài liệu.",
+      "sources": [
+        "ISO",
+        "BABOK",
+        "Scrum",
+        "OMG",
+        "—"
+      ],
+      "related": [
+        "lt-08",
+        "lt-09",
+        "lt-10",
+        "lt-11",
+        "lt-14",
+        "lt-15",
+        "lt-16",
+        "th-09"
+      ],
+      "count": 10,
+      "kinds": {
+        "Kiến thức": 9,
+        "Tình huống": 1
+      },
+      "file": "content/interview/pv-03-tai-lieu-yeu-cau.md",
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "pv-04",
+      "title": "Mô hình hóa: BPMN, UML, ERD và sơ đồ tuần tự",
+      "topic": "Mô hình hóa",
+      "level": "Trung cấp",
+      "order": 4,
+      "summary": "Câu hỏi về vẽ quy trình BPMN, các loại gateway, AS-IS và TO-BE, sơ đồ use case, sơ đồ tuần tự cho luồng tích hợp, ERD và bản số quan hệ.",
+      "sources": [
+        "OMG",
+        "BABOK",
+        "ISO"
+      ],
+      "related": [
+        "lt-11",
+        "lt-12",
+        "lt-20",
+        "lt-23",
+        "th-01",
+        "th-02"
+      ],
+      "count": 8,
+      "kinds": {
+        "Kiến thức": 7,
+        "Tình huống": 1
+      },
+      "file": "content/interview/pv-04-mo-hinh-hoa.md",
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "pv-05",
+      "title": "Quản lý yêu cầu, thay đổi và công cụ (Jira, Confluence)",
+      "topic": "Quản lý yêu cầu",
+      "level": "Trung cấp",
+      "order": 5,
+      "summary": "Câu hỏi về vòng đời yêu cầu, ưu tiên hóa, review, truy vết, quản lý phiên bản, xử lý yêu cầu thay đổi và cách dùng Jira, Confluence để quản lý tài liệu.",
+      "sources": [
+        "BABOK",
+        "ISO",
+        "Scrum",
+        "Tool",
+        "—"
+      ],
+      "related": [
+        "lt-24",
+        "lt-26",
+        "th-03",
+        "th-04",
+        "th-10",
+        "th-11",
+        "th-12"
+      ],
+      "count": 8,
+      "kinds": {
+        "Kiến thức": 6,
+        "Tình huống": 2
+      },
+      "file": "content/interview/pv-05-agile-quan-ly-yeu-cau.md",
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "pv-06",
+      "title": "Nghiệp vụ, sản phẩm và quy định ngân hàng",
+      "topic": "Domain ngân hàng",
+      "level": "Trung cấp",
+      "order": 6,
+      "summary": "Câu hỏi kiểm tra \"am hiểu hoạt động ngân hàng, sản phẩm dịch vụ và quy trình nghiệp vụ\" - hệ thống chính, CASA, quy trình tín dụng, luồng giao dịch thẻ, chuyển tiền và đối soát, các văn bản quy định thường gặp.",
+      "sources": [
+        "NHNN",
+        "PCI",
+        "Basel",
+        "—"
+      ],
+      "related": [
+        "lt-13",
+        "lt-25"
+      ],
+      "count": 9,
+      "kinds": {
+        "Kiến thức": 7,
+        "Tình huống": 1,
+        "Hành vi": 1
+      },
+      "file": "content/interview/pv-06-nghiep-vu-ngan-hang.md",
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "pv-07",
+      "title": "Câu hỏi tình huống (case) cho BA ngân hàng",
+      "topic": "Tình huống",
+      "level": "Trung cấp",
+      "order": 7,
+      "summary": "Các bài tình huống thường gặp ở vòng chuyên môn - nhận một yêu cầu mới, phân tích tác động, đề xuất phương án, tối ưu quy trình, trải nghiệm khách hàng. Mỗi câu có khung trả lời theo từng bước.",
+      "sources": [
+        "BABOK",
+        "—"
+      ],
+      "related": [
+        "lt-17",
+        "lt-18",
+        "lt-21",
+        "lt-22",
+        "lt-24"
+      ],
+      "count": 7,
+      "kinds": {
+        "Tình huống": 7
+      },
+      "file": "content/interview/pv-07-cau-hoi-tinh-huong.md",
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "pv-08",
+      "title": "Kỹ thuật cho BA: API, dữ liệu, SQL, phối hợp UI/UX",
+      "topic": "Kỹ thuật",
+      "level": "Trung cấp",
+      "order": 8,
+      "summary": "Câu hỏi khi người phỏng vấn đến từ khối CNTT - API và REST, mã trạng thái HTTP, chống giao dịch trùng, viết yêu cầu tích hợp, SQL để kiểm tra dữ liệu, chất lượng dữ liệu, rà soát thiết kế UI/UX.",
+      "sources": [
+        "IETF",
+        "BABOK",
+        "ISO",
+        "OMG",
+        "W3S",
+        "—"
+      ],
+      "related": [
+        "lt-20",
+        "lt-23",
+        "th-06",
+        "th-07",
+        "th-05"
+      ],
+      "count": 7,
+      "kinds": {
+        "Kiến thức": 6,
+        "Tình huống": 1
+      },
+      "file": "content/interview/pv-08-ky-thuat-cho-ba.md",
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "pv-09",
+      "title": "Câu hỏi hành vi và kinh nghiệm (trả lời theo STAR)",
+      "topic": "Hành vi",
+      "level": "Cơ bản",
+      "order": 9,
+      "summary": "Câu hỏi về bản thân, động lực, làm việc nhóm, xung đột, áp lực, sai sót - kèm cách trả lời theo STAR và khung để bạn điền ví dụ thật của chính mình.",
+      "sources": [
+        "BABOK",
+        "—"
+      ],
+      "related": [
+        "lt-01",
+        "lt-04"
+      ],
+      "count": 8,
+      "kinds": {
+        "Hành vi": 8
+      },
+      "file": "content/interview/pv-09-hanh-vi-star.md",
+      "updated": "2026-12-24"
     }
   ]
 }

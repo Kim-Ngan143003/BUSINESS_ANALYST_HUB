@@ -259,6 +259,50 @@ a.chip:hover { text-decoration: none; background: var(--green-100); }
 .toast[hidden] { display: none; }
 .toast button { background: var(--green); color: #fff; border: 0; border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
 
+/* ---------- Phỏng vấn ---------- */
+.pvgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.pvcard { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; color: var(--ink); transition: border-color .15s, transform .15s, box-shadow .15s; }
+.pvcard:hover { text-decoration: none; border-color: var(--green); transform: translateY(-2px); box-shadow: var(--shadow); }
+.pvcard h3 { margin: 8px 0 6px; font-size: 18px; line-height: 1.35; }
+.pvcard p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pvcard .code { font-family: var(--mono); font-size: 12px; font-weight: 700; background: #eef1ec; padding: 1px 8px; border-radius: 6px; }
+.pvcount { font-size: 12px; color: var(--muted); margin: 0 6px 0 -4px; align-self: center; }
+.pvkind { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--blue-50); color: var(--blue); }
+.pvkind--tinh-huong { background: var(--amber-50); color: var(--amber); }
+.pvkind--hanh-vi { background: #f5eefc; color: #6b3fa0; }
+.pvkind--kien-thuc { background: var(--blue-50); color: var(--blue); }
+.pvhead { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+.pvstat { display: grid; gap: 4px; justify-items: end; text-align: right; }
+.pvstat b { font-size: 28px; }
+.pvstat span { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+.pvbar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 8px 0 18px; position: sticky; top: 68px; background: #fff; z-index: 5; }
+.pvq { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; background: #fff; }
+.pvq[data-rate=vung] { border-left: 4px solid var(--green); }
+.pvq[data-rate=tam] { border-left: 4px solid #d9a400; }
+.pvq[data-rate=chua] { border-left: 4px solid #d23f3f; }
+.pvq__head { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+.pvq__head h3 { flex: 1 1 320px; margin: 0; font-size: 18px; line-height: 1.4; }
+.pvq__n { display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; }
+.pvrate { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.pvrate--vung { background: var(--green-100); color: var(--green-700); }
+.pvrate--tam { background: #fff4cc; color: #7a5b00; }
+.pvrate--chua { background: #fde8e8; color: #a32020; }
+.pvnote { margin: 12px 0 0; }
+.pvnote summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.pvnote textarea { width: 100%; min-height: 90px; margin-top: 8px; font: inherit; font-size: 15px; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.pvnote textarea:focus { outline: 0; border-color: var(--green); }
+.pvq__actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.pvq__rate { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.pvq__ans { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 16px; }
+.pvintro p:last-child { margin-bottom: 0; }
+.pvprac { max-width: 860px; }
+.pvprac__top { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; font-weight: 600; }
+.pvtimer { font-family: var(--mono); font-size: 18px; font-weight: 700; min-width: 64px; text-align: right; }
+.pvtimer--late { color: #c62828; }
+a.chip { text-decoration: none; }
+.chip.chip--on, button.chip.chip--on:hover, a.chip.chip--on:hover { background: var(--green); color: #fff; }
+@media (max-width: 860px) { .pvbar { position: static; } .pvstat { justify-items: start; text-align: left; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .catgrid, .stages { grid-template-columns: repeat(2, 1fr); }

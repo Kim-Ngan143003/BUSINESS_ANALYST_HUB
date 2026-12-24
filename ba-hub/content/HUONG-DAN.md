@@ -87,3 +87,44 @@ Mở `content/sources.json`, thêm một dòng theo mẫu có sẵn:
 
 - Mở tab **Actions** trên GitHub, xem bước *Tao danh sach bai hoc*: dòng `⚠ bỏ qua` cho biết file nào thiếu trường gì.
 - Kiểm tra tên file có đuôi `.md` và không bắt đầu bằng dấu `_` (file bắt đầu bằng `_` được coi là bản nháp, không hiện lên web).
+
+## Thêm bộ câu hỏi phỏng vấn
+
+Mỗi bộ câu hỏi là một file `.md` trong thư mục `content/interview/`. Web tự đếm số câu, tự nhận loại câu và tự hiện bộ mới, giống như bài học.
+
+```text
+---
+id: pv-10
+title: Tên bộ câu hỏi
+topic: Chủ đề (dùng để lọc, ví dụ: Tài liệu, Tình huống)
+level: Trung cấp
+order: 10
+summary: Một câu mô tả bộ câu hỏi.
+sources: [BABOK, ISO]
+related: [lt-14, lt-15]
+---
+
+Đoạn giới thiệu ngắn (không bắt buộc).
+
+### [Kiến thức] Nội dung câu hỏi?
+
+**Người phỏng vấn muốn biết:** ...
+
+**Ý chính nên nêu**
+- ...
+
+**Trả lời mẫu**
+
+> "..."
+
+**Nên tránh:** ...
+
+**Ôn lại:** [LT-14](#/bai/lt-14)
+```
+
+| Quy ước | Ghi chú |
+|---|---|
+| Mỗi câu hỏi bắt đầu bằng `### ` | Web tách câu hỏi theo dòng này |
+| Loại câu trong ngoặc vuông | `[Kiến thức]`, `[Tình huống]`, `[Hành vi]` (có màu riêng); loại khác cũng được |
+| `related` | Mã các bài học liên quan; bộ câu hỏi sẽ hiện trong trang những bài đó |
+| Kết quả tự chấm | Lưu theo nội dung câu hỏi; sửa câu chữ của câu hỏi thì kết quả tự chấm của câu đó sẽ bắt đầu lại |

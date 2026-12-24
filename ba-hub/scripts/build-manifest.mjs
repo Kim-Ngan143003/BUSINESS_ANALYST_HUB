@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LESSON_DIR = path.join(ROOT, "content", "lessons");
+const INTERVIEW_DIR = path.join(ROOT, "content", "interview");
 const OUT = path.join(ROOT, "content", "manifest.json");
 
 const REQUIRED = ["id", "title", "type", "stage", "order", "summary", "sources"];
@@ -57,6 +58,7 @@ export function parseFrontMatter(text) {
 
 async function walk(dir) {
   const out = [];
+  try { await stat(dir); } catch { return out; }
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) out.push(...(await walk(p)));
@@ -89,9 +91,32 @@ export async function build() {
     });
   }
   lessons.sort((a, b) => a.stage - b.stage || a.type.localeCompare(b.type) || a.order - b.order);
-  const manifest = { generatedAt: new Date().toISOString(), count: lessons.length, lessons };
+
+  // Bộ câu hỏi phỏng vấn: content/interview/*.md, mỗi câu hỏi bắt đầu bằng "### "
+  const interviews = [];
+  for (const f of await walk(INTERVIEW_DIR)) {
+    const rel = path.relative(ROOT, f).split(path.sep).join("/");
+    const { data, body } = parseFrontMatter(await readFile(f, "utf8"));
+    const missing = ["id", "title", "topic", "summary", "sources"].filter((k) => data[k] === undefined || data[k] === "");
+    if (missing.length) { problems.push(`${rel}: thiếu ${missing.join(", ")}`); continue; }
+    if (ids.has(data.id)) { problems.push(`${rel}: id "${data.id}" bị trùng`); continue; }
+    ids.add(data.id);
+    const heads = body.match(/^### .*$/gm) || [];
+    const kinds = {};
+    heads.forEach((h) => { const m = h.match(/^### \[([^\]]+)\]/); const k = m ? m[1] : "Khác"; kinds[k] = (kinds[k] || 0) + 1; });
+    const { mtime } = await stat(f);
+    interviews.push({
+      id: String(data.id), title: data.title, topic: data.topic, level: data.level || "Cơ bản",
+      order: Number(data.order) || 99, summary: data.summary, sources: [].concat(data.sources || []),
+      related: [].concat(data.related || []), count: heads.length, kinds, file: rel,
+      updated: mtime.toISOString().slice(0, 10),
+    });
+  }
+  interviews.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+
+  const manifest = { generatedAt: new Date().toISOString(), count: lessons.length, lessons, interviews };
   await writeFile(OUT, JSON.stringify(manifest, null, 2) + "\n");
-  console.log(`✔ manifest.json: ${lessons.length} bài`);
+  console.log(`✔ manifest.json: ${lessons.length} bài, ${interviews.length} bộ câu hỏi phỏng vấn`);
   for (const p of problems) console.warn(`  ⚠ bỏ qua ${p}`);
   return { manifest, problems };
 }
@@ -100,9 +125,11 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   const { problems } = await build();
   if (process.argv.includes("--watch")) {
-    console.log("Đang theo dõi content/lessons ... (Ctrl+C để dừng)");
+    console.log("Đang theo dõi content/lessons và content/interview ... (Ctrl+C để dừng)");
     let t = null;
-    watch(LESSON_DIR, { recursive: true }, () => { clearTimeout(t); t = setTimeout(() => build().catch(console.error), 300); });
+    const again = (_, name) => { if (name && !String(name).endsWith(".md")) return; clearTimeout(t); t = setTimeout(() => build().catch(console.error), 300); };
+    watch(LESSON_DIR, { recursive: true }, again);
+    try { watch(INTERVIEW_DIR, { recursive: true }, again); } catch { /* chưa có thư mục phỏng vấn */ }
   } else if (problems.length && process.argv.includes("--strict")) {
     process.exit(1);
   }

@@ -37,6 +37,9 @@
   const codeKey = (s) => fold(s).replace(/[^a-z0-9]/g, ""); // "LT-14", "lt 14", "lt14" -> "lt14"
   const byCode = (q) => { const k = codeKey(q); return k ? lessons().find((l) => codeKey(l.id) === k) : null; };
   const codeLabel = (id) => String(id).toUpperCase();
+  const interviews = () => (state.manifest && state.manifest.interviews) || [];
+  const pvById = (id) => interviews().find((x) => x.id === id);
+  const pvByCode = (q) => { const k = codeKey(q); return k ? interviews().find((x) => codeKey(x.id) === k) : null; };
   const byId = (id) => lessons().find((l) => l.id === id);
   const uniq = (arr) => [...new Set(arr)];
   function toast(msg, action) {
@@ -73,7 +76,7 @@
       state.cache.clear();
       $("#buildInfo").textContent = `${m.count} bài · cập nhật ${new Date(m.generatedAt).toLocaleString("vi-VN")}`;
       const route = parseRoute();
-      if (route.path !== "soan-bai") render(); // làm mới màn hình hiện tại (trừ trang soạn bài đang gõ)
+      if (route.path !== "soan-bai" && route.path !== "phong-van") render(); // không làm gián đoạn lúc đang soạn bài hay luyện phỏng vấn
       if (added.length) toast(`Có ${added.length} bài mới: ${added[0].title}${added.length > 1 ? "…" : ""}`, { label: "Xem", run: () => (location.hash = `#/bai/${added[0].id}`) });
       else if (changed.length) toast(`Đã cập nhật ${changed.length} bài học.`);
     } catch { /* mất mạng tạm thời, bỏ qua */ }
@@ -156,7 +159,7 @@
     const h = location.hash.replace(/^#\/?/, "");
     const [p, qs] = h.split("?");
     const parts = p.split("/").filter(Boolean);
-    return { path: parts[0] || "", arg: parts[1] ? decodeURIComponent(parts[1]) : "", q: new URLSearchParams(qs || "") };
+    return { path: parts[0] || "", arg: parts[1] ? decodeURIComponent(parts[1]) : "", sub: parts[2] || "", q: new URLSearchParams(qs || "") };
   }
   function setNav(key) { $$(".mainnav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === key)); }
   async function render() {
@@ -172,6 +175,11 @@
         case "nguon": setNav("nguon"); viewSources(); break;
         case "soan-bai": setNav(""); viewEditor(); break;
         case "huong-dan": setNav(""); await viewGuide(); break;
+        case "phong-van": setNav("phong-van");
+          if (!r.arg) viewInterviewHome(r.q);
+          else if (r.sub === "luyen") await viewPractice(r.arg, r.q);
+          else await viewInterviewSet(r.arg, r.q);
+          break;
         default: app.innerHTML = `<div class="wrap empty"><h2>Không tìm thấy trang</h2><a class="btn" href="#/">Về trang chủ</a></div>`;
       }
     } catch (e) {
@@ -244,6 +252,11 @@
         <div class="banner__art"><div class="tool-tiles">${tools.slice(0, 8).map((t) => `<div class="tool-tile"><b>${esc(t)}</b><span>${all.filter((l) => l.tools.includes(t)).length} bài</span></div>`).join("")}</div></div>
       </div>
     </div></section>
+
+    ${interviews().length ? `<section class="section"><div class="wrap">
+      <div class="section__head"><div><h2>Luyện phỏng vấn BA</h2><p>Câu hỏi thật hay gặp, chia theo chủ đề. Tự trả lời trước, rồi mới xem gợi ý.</p></div><a class="btn btn--ghost btn--sm" href="#/phong-van">Xem tất cả bộ câu hỏi</a></div>
+      <div class="pvgrid">${interviews().slice(0, 4).map(pvCard).join("")}</div>
+    </div></section>` : ""}
 
     <section class="section section--soft"><div class="wrap">
       <div class="section__head"><div><h2>Lộ trình 4 giai đoạn</h2><p>Học tuần tự từ nền tảng đến chuyên sâu. Tiến độ lưu ngay trên trình duyệt của bạn.</p></div><a class="btn btn--ghost btn--sm" href="#/lo-trinh">Xem lộ trình</a></div>
@@ -347,6 +360,7 @@
             <dt>Chủ đề</dt><dd>${esc(l.topic)}</dd><dt>Thời lượng</dt><dd>${esc(l.duration)}</dd>
             ${l.tools.length ? `<dt>Công cụ</dt><dd>${esc(l.tools.join(", "))}</dd>` : ""}<dt>Cập nhật</dt><dd>${esc(l.updated)}</dd></dl></div>
           <div class="panel"><h4>Nguồn đối chiếu</h4><ul class="srclist">${srcItems}</ul></div>
+          ${(() => { const rel = interviews().filter((x) => x.related.includes(l.id)); return rel.length ? `<div class="panel"><h4>Câu hỏi phỏng vấn liên quan</h4><ul class="srclist">${rel.map((x) => `<li><span class="chip code-chip">${esc(codeLabel(x.id))}</span><a href="#/phong-van/${esc(x.id)}">${esc(x.title)}</a></li>`).join("")}</ul></div>` : ""; })()}
           <div class="panel toc-panel"><h4>Trong bài này</h4><ul class="toc" id="toc"></ul></div>
         </aside>
       </div></article>`;
@@ -431,6 +445,188 @@
     $("#rs").onclick = () => { store.set("bahub:draft", null); viewEditor(); };
   }
 
+  /* ---------- phỏng vấn ---------- */
+  const RATE = { chua: "Chưa ổn", tam: "Tạm được", vung: "Đã vững" };
+  const pvRatings = (id) => store.get(`bahub:pv:${id}`, {});
+  const setRating = (id, key, val) => { const r = pvRatings(id); if (val) r[key] = val; else delete r[key]; store.set(`bahub:pv:${id}`, r); };
+  const kindBadge = (k) => `<span class="pvkind pvkind--${slug(k)}">${esc(k)}</span>`;
+
+  async function loadSet(set) {
+    let md = state.cache.get(set.file);
+    if (!md) { md = stripFront(await getText(set.file)); state.cache.set(set.file, md); }
+    const parts = md.split(/^### /m);
+    const questions = parts.slice(1).map((chunk) => {
+      const nl = chunk.indexOf("\n");
+      let title = (nl < 0 ? chunk : chunk.slice(0, nl)).trim();
+      const m = title.match(/^\[([^\]]+)\]\s*(.*)$/);
+      const kind = m ? m[1] : "Khác";
+      if (m) title = m[2];
+      return { title, kind, body: nl < 0 ? "" : chunk.slice(nl + 1), key: slug(title).slice(0, 80) };
+    });
+    return { intro: parts[0], questions };
+  }
+
+  function pvCard(x) {
+    const r = pvRatings(x.id), vung = Object.values(r).filter((v) => v === "vung").length;
+    const pct = x.count ? Math.round((vung / x.count) * 100) : 0;
+    return `<a class="pvcard" href="#/phong-van/${esc(x.id)}">
+      <div class="lcard__top"><span class="code">${esc(codeLabel(x.id))}</span><span>${esc(x.topic)} · ${esc(x.level)}</span></div>
+      <h3>${esc(x.title)}</h3>
+      <p>${esc(x.summary)}</p>
+      <div class="chips">${Object.entries(x.kinds).map(([k, n]) => `${kindBadge(k)}<span class="pvcount">${n}</span>`).join("")}</div>
+      <div class="progress" style="margin-top:14px"><i style="width:${pct}%"></i></div>
+      <div class="stage__foot">${vung}/${x.count} câu đã vững <span class="stage__go">Luyện →</span></div>
+    </a>`;
+  }
+
+  function viewInterviewHome(q) {
+    const all = interviews(), topic = q.get("topic") || "";
+    const topics = uniq(all.map((x) => x.topic));
+    const list = topic ? all.filter((x) => x.topic === topic) : all;
+    const total = all.reduce((a, x) => a + x.count, 0);
+    const vung = all.reduce((a, x) => a + Object.values(pvRatings(x.id)).filter((v) => v === "vung").length, 0);
+    app.innerHTML = `<div class="wrap page">
+      <div class="pvhead"><div><h1>Luyện phỏng vấn BA</h1>
+        <p class="lead">${total} câu hỏi chia thành ${all.length} bộ theo chủ đề. Mỗi câu có: người phỏng vấn muốn biết gì, ý chính nên nêu, câu trả lời mẫu, lỗi nên tránh và bài cần ôn lại.</p></div>
+        <div class="pvstat"><b>${vung}/${total}</b><span>câu bạn đã vững</span><a class="btn" href="#/phong-van/tat-ca/luyen">Luyện ngẫu nhiên 10 câu</a></div></div>
+      <div class="notice" style="background:var(--green-50);border-color:var(--green-100);color:var(--ink-2)"><b>Cách luyện hiệu quả:</b> đọc câu hỏi, tự nói câu trả lời thành tiếng trong 1–2 phút (có thể ghi nháp), rồi mới mở gợi ý để so sánh. Tự chấm <b>Chưa ổn / Tạm được / Đã vững</b>; lần sau chỉ luyện lại những câu chưa vững. Câu trả lời mẫu là gợi ý cách tổ chức ý: hãy thay bằng ví dụ thật của chính bạn.</div>
+      <div class="chips" style="margin:18px 0 22px"><a class="chip ${topic ? "" : "chip--on"}" href="#/phong-van">Tất cả chủ đề</a>${topics.map((t) => `<a class="chip ${t === topic ? "chip--on" : ""}" href="#/phong-van?topic=${encodeURIComponent(t)}">${esc(t)}</a>`).join("")}</div>
+      ${list.length ? `<div class="pvgrid">${list.map(pvCard).join("")}</div>` : `<div class="empty">Chưa có bộ câu hỏi nào.</div>`}
+    </div>`;
+  }
+
+  function questionHtml(set, qn, i, ratings) {
+    const cur = ratings[qn.key] || "";
+    return `<article class="pvq" data-key="${esc(qn.key)}" data-kind="${esc(qn.kind)}" data-rate="${cur}">
+      <div class="pvq__head"><span class="pvq__n">${i + 1}</span>${kindBadge(qn.kind)}<h3>${esc(qn.title)}</h3>${cur ? `<span class="pvrate pvrate--${cur}">${RATE[cur]}</span>` : ""}</div>
+      <details class="pvnote"><summary>Ghi nháp câu trả lời của bạn</summary><textarea data-note="${esc(qn.key)}" placeholder="Viết vài ý chính trước khi xem gợi ý…"></textarea></details>
+      <div class="pvq__actions"><button class="btn btn--sm" data-act="show">Xem gợi ý</button>
+        <span class="pvq__rate">Tự chấm: ${Object.entries(RATE).map(([k, v]) => `<button class="chip ${cur === k ? "chip--on" : ""}" data-act="rate" data-val="${k}">${v}</button>`).join("")}</span></div>
+      <div class="pvq__ans prose" hidden>${mdToHtml(qn.body)}</div>
+    </article>`;
+  }
+
+  function wireQuestions(root, set) {
+    $$("textarea[data-note]", root).forEach((t) => {
+      const k = `bahub:pvnote:${set.id}:${t.dataset.note}`; t.value = store.get(k, "");
+      if (t.value) t.closest("details").open = true;
+      t.addEventListener("input", () => store.set(k, t.value));
+    });
+    $$(".pvq", root).forEach((card) => {
+      const ans = $(".pvq__ans", card);
+      if (!ans.dataset.enhanced) { enhance(ans, null); ans.dataset.enhanced = "1"; }
+      card.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-act]"); if (!b) return;
+        if (b.dataset.act === "show") { ans.hidden = !ans.hidden; b.textContent = ans.hidden ? "Xem gợi ý" : "Ẩn gợi ý"; }
+        if (b.dataset.act === "rate") {
+          const val = card.dataset.rate === b.dataset.val ? "" : b.dataset.val;
+          setRating(set.id, card.dataset.key, val); card.dataset.rate = val;
+          $$("button[data-act=rate]", card).forEach((x) => x.classList.toggle("chip--on", x.dataset.val === val));
+          const old = $(".pvrate", card); if (old) old.remove();
+          if (val) $(".pvq__head", card).insertAdjacentHTML("beforeend", `<span class="pvrate pvrate--${val}">${RATE[val]}</span>`);
+          card.dispatchEvent(new CustomEvent("rated", { bubbles: true, detail: val }));
+        }
+      });
+    });
+  }
+
+  async function viewInterviewSet(id, q) {
+    const set = pvById(id);
+    if (!set) { app.innerHTML = `<div class="wrap empty"><h2>Không tìm thấy bộ câu hỏi “${esc(id)}”</h2><a class="btn" href="#/phong-van">Về trang Phỏng vấn</a></div>`; return; }
+    app.innerHTML = `<div class="wrap loading">Đang mở bộ câu hỏi…</div>`;
+    const data = await loadSet(set);
+    const kind = q.get("loai") || "", only = q.get("chi") || "";
+    const ratings = pvRatings(set.id);
+    const shown = data.questions.map((qn, i) => [qn, i]).filter(([qn]) => (!kind || qn.kind === kind) && (!only || ratings[qn.key] !== "vung"));
+    const vung = data.questions.filter((qn) => ratings[qn.key] === "vung").length;
+    const kinds = uniq(data.questions.map((qn) => qn.kind));
+    const link = (k, o) => { const p = new URLSearchParams(); if (k) p.set("loai", k); if (o) p.set("chi", o); return `#/phong-van/${set.id}${p.toString() ? "?" + p : ""}`; };
+    const related = set.related.map(byId).filter(Boolean);
+    app.innerHTML = `<div class="wrap lesson">
+      <div class="crumbs"><a href="#/">Trang chủ</a> / <a href="#/phong-van">Phỏng vấn</a> / <a href="#/phong-van?topic=${encodeURIComponent(set.topic)}">${esc(set.topic)}</a></div>
+      <div class="lesson__grid"><div>
+        <header class="lesson__head"><span class="chip code-chip">${esc(codeLabel(set.id))}</span> <span class="chip">${esc(set.level)}</span> <span class="chip">${set.count} câu</span>
+          <h1>${esc(set.title)}</h1><p class="sum">${esc(set.summary)}</p></header>
+        <div class="prose pvintro" id="pvintro">${mdToHtml(data.intro)}</div>
+        <div class="pvbar">
+          <div class="chips"><a class="chip ${kind ? "" : "chip--on"}" href="${link("", only)}">Tất cả loại</a>${kinds.map((k) => `<a class="chip ${k === kind ? "chip--on" : ""}" href="${link(k, only)}">${esc(k)}</a>`).join("")}</div>
+          <div class="chips"><a class="chip ${only ? "" : "chip--on"}" href="${link(kind, "")}">Mọi câu</a><a class="chip ${only ? "chip--on" : ""}" href="${link(kind, "chua-vung")}">Chỉ câu chưa vững</a>
+            <button class="chip" id="openAll">Mở hết gợi ý</button></div>
+        </div>
+        <div id="pvlist">${shown.length ? shown.map(([qn, i]) => questionHtml(set, qn, i, ratings)).join("") : `<div class="empty">Bạn đã vững hết các câu trong bộ lọc này. 🎉</div>`}</div>
+      </div>
+      <aside class="side">
+        <div class="panel"><a class="btn" style="width:100%" href="#/phong-van/${esc(set.id)}/luyen">Luyện từng câu (có hẹn giờ)</a>
+          <div class="progress" style="margin-top:16px"><i style="width:${set.count ? Math.round((vung / set.count) * 100) : 0}%"></i></div>
+          <div class="stage__foot" id="pvprog">${vung}/${set.count} câu đã vững</div>
+          <button class="chip" id="resetSet" style="margin-top:10px">Xóa kết quả tự chấm</button></div>
+        <div class="panel"><h4>Thông tin bộ câu hỏi</h4><dl>
+          <dt>Mã</dt><dd>${esc(codeLabel(set.id))}</dd><dt>Chủ đề</dt><dd>${esc(set.topic)}</dd><dt>Mức</dt><dd>${esc(set.level)}</dd>
+          <dt>Loại câu</dt><dd>${Object.entries(set.kinds).map(([k, n]) => `${esc(k)}: ${n}`).join(", ")}</dd><dt>Cập nhật</dt><dd>${esc(set.updated)}</dd></dl></div>
+        ${related.length ? `<div class="panel"><h4>Bài nên ôn trước</h4><ul class="srclist">${related.map((l) => `<li><span class="chip code-chip">${esc(codeLabel(l.id))}</span><a href="#/bai/${esc(l.id)}">${esc(l.title)}</a></li>`).join("")}</ul></div>` : ""}
+        <div class="panel"><h4>Nguồn đối chiếu</h4><div class="chips">${srcChips(set.sources)}</div></div>
+      </aside></div></div>`;
+    enhance($("#pvintro"), null);
+    wireQuestions($("#pvlist"), set);
+    $("#pvlist").addEventListener("rated", () => {
+      const r = pvRatings(set.id), v = data.questions.filter((qn) => r[qn.key] === "vung").length;
+      $("#pvprog").textContent = `${v}/${set.count} câu đã vững`;
+      $(".side .progress > i").style.width = `${set.count ? Math.round((v / set.count) * 100) : 0}%`;
+    });
+    $("#openAll").onclick = (e) => { const open = e.target.textContent.startsWith("Mở"); $$(".pvq__ans").forEach((a) => (a.hidden = !open)); $$("button[data-act=show]").forEach((b) => (b.textContent = open ? "Ẩn gợi ý" : "Xem gợi ý")); e.target.textContent = open ? "Thu gọn gợi ý" : "Mở hết gợi ý"; };
+    $("#resetSet").onclick = () => { if (confirm("Xóa toàn bộ kết quả tự chấm của bộ câu hỏi này?")) { store.set(`bahub:pv:${set.id}`, {}); render(); } };
+  }
+
+  async function viewPractice(id, q) {
+    const sets = id === "tat-ca" ? interviews() : [pvById(id)].filter(Boolean);
+    if (!sets.length) { app.innerHTML = `<div class="wrap empty"><h2>Không tìm thấy bộ câu hỏi</h2><a class="btn" href="#/phong-van">Về trang Phỏng vấn</a></div>`; return; }
+    app.innerHTML = `<div class="wrap loading">Đang chuẩn bị câu hỏi…</div>`;
+    const pool = [];
+    for (const set of sets) { const d = await loadSet(set); d.questions.forEach((qn) => pool.push({ set, qn })); }
+    const notVung = (x) => pvRatings(x.set.id)[x.qn.key] !== "vung";
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    let queue = q.get("thu-tu") ? pool.slice() : shuffle(pool.slice());
+    if (q.get("chi") === "chua-vung") queue = queue.filter(notVung);
+    if (id === "tat-ca") queue = [...queue.filter(notVung), ...queue.filter((x) => !notVung(x))].slice(0, 10);
+    const results = []; let idx = 0, timer = null, left = 120;
+    const title = id === "tat-ca" ? "Luyện ngẫu nhiên" : sets[0].title;
+    const back = id === "tat-ca" ? "#/phong-van" : `#/phong-van/${sets[0].id}`;
+    const stopTimer = () => { clearInterval(timer); timer = null; };
+    const show = () => {
+      stopTimer();
+      if (idx >= queue.length) return summary();
+      const { set, qn } = queue[idx];
+      app.innerHTML = `<div class="wrap page pvprac">
+        <div class="crumbs"><a href="#/phong-van">Phỏng vấn</a> / <a href="${back}">${esc(title)}</a> / Luyện tập</div>
+        <div class="pvprac__top"><span>Câu ${idx + 1}/${queue.length}</span><span class="chip code-chip">${esc(codeLabel(set.id))}</span>
+          <div class="progress" style="flex:1"><i style="width:${Math.round((idx / queue.length) * 100)}%"></i></div>
+          <span class="pvtimer" id="pvtimer">2:00</span><button class="chip" id="tbtn">Bắt đầu hẹn giờ</button></div>
+        <div id="pvone"></div>
+        <div class="actions" style="margin-top:18px"><button class="btn btn--ghost" id="skip">Bỏ qua →</button><a class="btn btn--ghost" href="${back}">Dừng luyện</a></div>
+      </div>`;
+      $("#pvone").innerHTML = questionHtml(set, qn, idx, pvRatings(set.id));
+      wireQuestions($("#pvone"), set);
+      const card = $("#pvone .pvq"); $(".pvnote", card).open = true;
+      card.addEventListener("rated", (e) => { if (e.detail) { results.push(e.detail); idx++; setTimeout(show, 350); } });
+      $("#skip").onclick = () => { results.push("bo"); idx++; show(); };
+      left = 120; const tEl = $("#pvtimer");
+      $("#tbtn").onclick = (e) => {
+        if (timer) { stopTimer(); e.target.textContent = "Tiếp tục hẹn giờ"; return; }
+        e.target.textContent = "Tạm dừng";
+        timer = setInterval(() => { left--; tEl.textContent = left > 0 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : "Hết giờ"; tEl.classList.toggle("pvtimer--late", left <= 20); if (left <= 0) stopTimer(); }, 1000);
+      };
+      window.scrollTo(0, 0);
+    };
+    const summary = () => {
+      const c = (k) => results.filter((x) => x === k).length;
+      app.innerHTML = `<div class="wrap page pvprac" style="text-align:center"><h1>Xong ${queue.length} câu</h1>
+        <p class="lead" style="margin:10px auto 24px">Đã vững: <b>${c("vung")}</b> · Tạm được: <b>${c("tam")}</b> · Chưa ổn: <b>${c("chua")}</b> · Bỏ qua: <b>${c("bo")}</b></p>
+        <div class="actions" style="justify-content:center">${id === "tat-ca" ? `<a class="btn" href="#/phong-van/tat-ca/luyen?r=${Date.now()}">Luyện 10 câu khác</a>` : `<a class="btn" href="#/phong-van/${sets[0].id}/luyen?chi=chua-vung&r=${Date.now()}">Luyện lại câu chưa vững</a>`}<a class="btn btn--ghost" href="${back}">Xem lại cả bộ</a></div></div>`;
+    };
+    if (!queue.length) { app.innerHTML = `<div class="wrap empty"><h2>Bạn đã vững hết các câu này 🎉</h2><a class="btn" href="${back}">Quay lại</a></div>`; return; }
+    show();
+  }
+
   /* ---------- hướng dẫn ---------- */
   async function viewGuide() {
     let md;
@@ -445,6 +641,8 @@
     const q = e.target.q.value.trim();
     const hit = state.manifest && byCode(q);
     if (hit) { e.target.q.value = ""; location.hash = `#/bai/${hit.id}`; return; }
+    const pv = state.manifest && pvByCode(q);
+    if (pv) { e.target.q.value = ""; location.hash = `#/phong-van/${pv.id}`; return; }
     location.hash = "#/bai-hoc" + (q ? "?q=" + encodeURIComponent(q) : "");
   });
   $("#menuBtn").addEventListener("click", () => { const n = $(".mainnav"); n.classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", n.classList.contains("open")); });

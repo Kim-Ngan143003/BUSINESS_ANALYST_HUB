@@ -1,0 +1,1171 @@
+{
+  "generatedAt": "2026-12-24T14:13:24.410Z",
+  "count": 38,
+  "lessons": [
+    {
+      "id": "lt-01",
+      "title": "Business Analyst là ai và làm gì?",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 1,
+      "topic": "Nền tảng nghề BA",
+      "level": "Cơ bản",
+      "duration": "35 phút",
+      "tools": [],
+      "sources": [
+        "BABOK",
+        "Scrum"
+      ],
+      "tags": [
+        "vai trò BA",
+        "stakeholder",
+        "BA vs PO"
+      ],
+      "summary": "Định nghĩa phân tích nghiệp vụ theo BABOK, những ai làm phân tích nghiệp vụ, các bên liên quan BA làm việc cùng và cách phân biệt BA với PO, PM.",
+      "file": "content/lessons/ly-thuyet/lt-01-ba-la-gi.md",
+      "updated": "2026-12-21",
+      "words": 1130
+    },
+    {
+      "id": "lt-02",
+      "title": "BABOK tổng quan: BACCM và 6 vùng kiến thức",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 2,
+      "topic": "Nền tảng nghề BA",
+      "level": "Cơ bản",
+      "duration": "50 phút",
+      "tools": [],
+      "sources": [
+        "BABOK"
+      ],
+      "tags": [
+        "BABOK",
+        "BACCM",
+        "knowledge area",
+        "kỹ năng nền"
+      ],
+      "summary": "Sáu khái niệm cốt lõi của BACCM, sáu vùng kiến thức cùng các task chính, và sáu nhóm năng lực nền tảng mà BABOK mô tả.",
+      "file": "content/lessons/ly-thuyet/lt-02-babok-tong-quan.md",
+      "updated": "2026-12-21",
+      "words": 1117
+    },
+    {
+      "id": "lt-03",
+      "title": "SDLC, Waterfall, Agile, Scrum và Kanban",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 3,
+      "topic": "Quy trình phát triển",
+      "level": "Cơ bản",
+      "duration": "55 phút",
+      "tools": [],
+      "sources": [
+        "Scrum",
+        "Agile",
+        "Kanban",
+        "ISO",
+        "—"
+      ],
+      "tags": [
+        "SDLC",
+        "Waterfall",
+        "Agile",
+        "Scrum",
+        "Kanban",
+        "sprint"
+      ],
+      "summary": "Vòng đời phát triển phần mềm, khác biệt giữa cách làm tuần tự và lặp, các thành phần của Scrum theo Scrum Guide 2020, ba thực hành của Kanban và vị trí của BA trong từng cách làm.",
+      "file": "content/lessons/ly-thuyet/lt-03-sdlc-agile-scrum.md",
+      "updated": "2026-12-21",
+      "words": 1305
+    },
+    {
+      "id": "lt-04",
+      "title": "Xác định và phân tích bên liên quan (stakeholder)",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 4,
+      "topic": "Thu thập yêu cầu",
+      "level": "Cơ bản",
+      "duration": "40 phút",
+      "tools": [
+        "Excel"
+      ],
+      "sources": [
+        "BABOK"
+      ],
+      "tags": [
+        "stakeholder",
+        "RACI",
+        "ma trận ảnh hưởng",
+        "persona"
+      ],
+      "summary": "Cách lập danh sách bên liên quan, xếp họ lên ma trận mức ảnh hưởng và mức tác động, dùng bảng RACI và persona theo kỹ thuật 10.43 của BABOK.",
+      "file": "content/lessons/ly-thuyet/lt-04-stakeholder.md",
+      "updated": "2026-12-21",
+      "words": 896
+    },
+    {
+      "id": "lt-05",
+      "title": "Thu thập yêu cầu (elicitation): kỹ thuật và cách chuẩn bị",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 5,
+      "topic": "Thu thập yêu cầu",
+      "level": "Cơ bản",
+      "duration": "60 phút",
+      "tools": [],
+      "sources": [
+        "BABOK"
+      ],
+      "tags": [
+        "elicitation",
+        "phỏng vấn",
+        "workshop",
+        "quan sát",
+        "khảo sát",
+        "biên bản"
+      ],
+      "summary": "Năm task của vùng Elicitation and Collaboration, các nhóm kỹ thuật thu thập, cách chọn kỹ thuật, mẫu kế hoạch phỏng vấn và mẫu biên bản xác nhận kết quả.",
+      "file": "content/lessons/ly-thuyet/lt-05-elicitation.md",
+      "updated": "2026-12-21",
+      "words": 1016
+    },
+    {
+      "id": "lt-06",
+      "title": "Phân loại yêu cầu và yêu cầu phi chức năng",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 6,
+      "topic": "Viết yêu cầu",
+      "level": "Cơ bản",
+      "duration": "50 phút",
+      "tools": [],
+      "sources": [
+        "BABOK",
+        "ISO"
+      ],
+      "tags": [
+        "business requirement",
+        "functional",
+        "non-functional",
+        "ISO 25010",
+        "transition"
+      ],
+      "summary": "Bốn loại yêu cầu theo BABOK, cách phân biệt yêu cầu chức năng và phi chức năng, và dùng mô hình chất lượng 9 đặc tính của ISO/IEC 25010:2023 làm danh mục kiểm tra.",
+      "file": "content/lessons/ly-thuyet/lt-06-phan-loai-yeu-cau.md",
+      "updated": "2026-12-21",
+      "words": 1037
+    },
+    {
+      "id": "lt-07",
+      "title": "Viết một yêu cầu tốt theo ISO/IEC/IEEE 29148",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 7,
+      "topic": "Viết yêu cầu",
+      "level": "Cơ bản",
+      "duration": "45 phút",
+      "tools": [],
+      "sources": [
+        "ISO",
+        "BABOK"
+      ],
+      "tags": [
+        "shall",
+        "đặc tính yêu cầu",
+        "cú pháp yêu cầu",
+        "mã yêu cầu"
+      ],
+      "summary": "Các đặc tính của một yêu cầu tốt và của một bộ yêu cầu, cách dùng shall/should/will, cú pháp điều kiện–chủ thể–hành động–đối tượng–ràng buộc và lỗi thường gặp khi viết.",
+      "file": "content/lessons/ly-thuyet/lt-07-viet-yeu-cau-tot.md",
+      "updated": "2026-12-21",
+      "words": 952
+    },
+    {
+      "id": "lt-08",
+      "title": "Cấu trúc tài liệu BRD (Business Requirements)",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 8,
+      "topic": "Cấu trúc tài liệu",
+      "level": "Cơ bản",
+      "duration": "50 phút",
+      "tools": [
+        "Word",
+        "Confluence"
+      ],
+      "sources": [
+        "ISO",
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "BRD",
+        "BRS",
+        "tài liệu yêu cầu kinh doanh",
+        "mẫu tài liệu"
+      ],
+      "summary": "BRD dùng để làm gì, dàn ý BRS gợi ý trong ISO/IEC/IEEE 29148 và cách chuyển nó thành một mẫu BRD thực tế cho dự án ngân hàng, kèm nội dung cần viết cho từng mục.",
+      "file": "content/lessons/ly-thuyet/lt-08-cau-truc-brd.md",
+      "updated": "2026-12-21",
+      "words": 1242
+    },
+    {
+      "id": "lt-09",
+      "title": "Cấu trúc tài liệu SRS theo ISO/IEC/IEEE 29148",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 9,
+      "topic": "Cấu trúc tài liệu",
+      "level": "Cơ bản",
+      "duration": "55 phút",
+      "tools": [
+        "Word",
+        "Confluence"
+      ],
+      "sources": [
+        "ISO",
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "SRS",
+        "đặc tả yêu cầu phần mềm",
+        "FRD",
+        "mẫu tài liệu",
+        "truy vết"
+      ],
+      "summary": "Dàn ý SRS gợi ý trong ISO/IEC/IEEE 29148:2018, nội dung từng mục, cách viết một chức năng hoàn chỉnh và ma trận truy vết từ BRD xuống SRS.",
+      "file": "content/lessons/ly-thuyet/lt-09-cau-truc-srs.md",
+      "updated": "2026-12-21",
+      "words": 797
+    },
+    {
+      "id": "lt-10",
+      "title": "User story và acceptance criteria",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 10,
+      "topic": "Viết yêu cầu",
+      "level": "Cơ bản",
+      "duration": "50 phút",
+      "tools": [
+        "Jira"
+      ],
+      "sources": [
+        "BABOK",
+        "Scrum",
+        "—"
+      ],
+      "tags": [
+        "user story",
+        "acceptance criteria",
+        "INVEST",
+        "Gherkin",
+        "3C",
+        "epic"
+      ],
+      "summary": "Cấu trúc một user story, mô hình 3C, tiêu chí INVEST, cách viết acceptance criteria dạng danh sách và dạng Given–When–Then, và cách chia nhỏ story.",
+      "file": "content/lessons/ly-thuyet/lt-10-user-story.md",
+      "updated": "2026-12-21",
+      "words": 929
+    },
+    {
+      "id": "lt-11",
+      "title": "Sơ đồ use case UML và đặc tả use case",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 11,
+      "topic": "Mô hình hóa",
+      "level": "Cơ bản",
+      "duration": "55 phút",
+      "tools": [
+        "Draw.io"
+      ],
+      "sources": [
+        "OMG",
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "use case",
+        "UML",
+        "actor",
+        "include",
+        "extend",
+        "đặc tả use case"
+      ],
+      "summary": "Các thành phần của sơ đồ use case theo UML 2.5, khác biệt giữa include và extend, và mẫu đặc tả use case với luồng chính, luồng thay thế, luồng ngoại lệ.",
+      "file": "content/lessons/ly-thuyet/lt-11-use-case.md",
+      "updated": "2026-12-21",
+      "words": 1018
+    },
+    {
+      "id": "lt-12",
+      "title": "BPMN 2.0 căn bản cho BA",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 12,
+      "topic": "Mô hình hóa",
+      "level": "Cơ bản",
+      "duration": "60 phút",
+      "tools": [
+        "Draw.io",
+        "Lucidchart"
+      ],
+      "sources": [
+        "OMG",
+        "BABOK",
+        "ISO",
+        "—"
+      ],
+      "tags": [
+        "BPMN",
+        "quy trình",
+        "gateway",
+        "pool",
+        "lane",
+        "AS-IS",
+        "TO-BE"
+      ],
+      "summary": "Bốn nhóm ký hiệu của BPMN 2.0, ba loại gateway hay dùng, quy tắc sequence flow và message flow, và các lỗi khiến sơ đồ BPMN sai chuẩn.",
+      "file": "content/lessons/ly-thuyet/lt-12-bpmn.md",
+      "updated": "2026-12-21",
+      "words": 1021
+    },
+    {
+      "id": "lt-13",
+      "title": "Domain ngân hàng bán lẻ nhập môn cho BA",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 13,
+      "topic": "Domain ngân hàng",
+      "level": "Cơ bản",
+      "duration": "60 phút",
+      "tools": [],
+      "sources": [
+        "NHNN",
+        "PCI",
+        "Basel",
+        "—"
+      ],
+      "tags": [
+        "core banking",
+        "CASA",
+        "eKYC",
+        "NAPAS",
+        "sinh trắc học",
+        "PCI DSS",
+        "Basel"
+      ],
+      "summary": "Bức tranh hệ thống của một ngân hàng bán lẻ, các thuật ngữ BA hay gặp, những văn bản của NHNN ảnh hưởng trực tiếp tới yêu cầu (mở tài khoản, xác thực giao dịch) và vai trò của PCI DSS, Basel.",
+      "file": "content/lessons/ly-thuyet/lt-13-domain-ngan-hang.md",
+      "updated": "2026-12-21",
+      "words": 1142
+    },
+    {
+      "id": "lt-14",
+      "title": "Xây dựng tài liệu FSD (đặc tả chức năng) từng phần",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 14,
+      "topic": "Cấu trúc tài liệu",
+      "level": "Cơ bản",
+      "duration": "75 phút",
+      "tools": [
+        "Word",
+        "Confluence"
+      ],
+      "sources": [
+        "ISO",
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "FSD",
+        "FRD",
+        "đặc tả chức năng",
+        "đặc tả màn hình",
+        "quy tắc nghiệp vụ",
+        "phân quyền",
+        "trạng thái"
+      ],
+      "summary": "FSD khác BRD, SRS ở đâu, dàn ý một bộ FSD hoàn chỉnh dựa trên ISO/IEC/IEEE 29148 và các kỹ thuật BABOK, cách viết từng phần cho một chức năng (luồng xử lý, đặc tả trường, thông báo, trạng thái, phân quyền) qua ví dụ chuyển tiền liên ngân hàng.",
+      "file": "content/lessons/ly-thuyet/lt-14-xay-dung-fsd.md",
+      "updated": "2026-12-23",
+      "words": 2531
+    },
+    {
+      "id": "lt-15",
+      "title": "Xây dựng tài liệu Use Case: từ danh sách mục tiêu đến đặc tả đầy đủ",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 15,
+      "topic": "Cấu trúc tài liệu",
+      "level": "Cơ bản",
+      "duration": "75 phút",
+      "tools": [
+        "Word",
+        "Draw.io"
+      ],
+      "sources": [
+        "OMG",
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "use case",
+        "actor-goal list",
+        "goal level",
+        "fully dressed",
+        "extension",
+        "tài liệu use case"
+      ],
+      "summary": "Quy trình viết use case theo Alistair Cockburn, ba mức mục tiêu, quy tắc viết bước và đánh số nhánh mở rộng, cấu trúc một tài liệu use case hoàn chỉnh và một mẫu đặc tả đầy đủ cho chức năng chuyển tiền.",
+      "file": "content/lessons/ly-thuyet/lt-15-xay-dung-tai-lieu-use-case.md",
+      "updated": "2026-12-23",
+      "words": 2206
+    },
+    {
+      "id": "lt-16",
+      "title": "Xây dựng tài liệu User Story: story map, backlog và story chi tiết",
+      "type": "ly-thuyet",
+      "stage": 1,
+      "order": 16,
+      "topic": "Cấu trúc tài liệu",
+      "level": "Cơ bản",
+      "duration": "75 phút",
+      "tools": [
+        "Jira",
+        "Confluence"
+      ],
+      "sources": [
+        "Scrum",
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "user story",
+        "story map",
+        "epic",
+        "backlog",
+        "Definition of Ready",
+        "tách story",
+        "tài liệu Agile"
+      ],
+      "summary": "Tài liệu yêu cầu trong dự án Agile gồm những gì, cách dựng story map theo Jeff Patton, mẫu story chi tiết đủ trường, Definition of Ready và Definition of Done, các cách tách story lớn và một bộ tài liệu mẫu cho epic chuyển tiền.",
+      "file": "content/lessons/ly-thuyet/lt-16-xay-dung-tai-lieu-user-story.md",
+      "updated": "2026-12-23",
+      "words": 1774
+    },
+    {
+      "id": "th-01",
+      "title": "Vẽ BPMN quy trình mở tài khoản eKYC trên draw.io và Lucidchart",
+      "type": "thuc-hanh",
+      "stage": 1,
+      "order": 1,
+      "topic": "Mô hình hóa",
+      "level": "Cơ bản",
+      "duration": "90 phút",
+      "tools": [
+        "Draw.io",
+        "Lucidchart"
+      ],
+      "sources": [
+        "OMG",
+        "Tool"
+      ],
+      "tags": [
+        "BPMN",
+        "draw.io",
+        "Lucidchart",
+        "pool",
+        "lane",
+        "gateway",
+        "xuất ảnh"
+      ],
+      "summary": "Từng bước bật thư viện BPMN, dựng pool và lane, kéo task, event, gateway, nối luồng, định dạng và xuất file trên draw.io; kèm cách làm tương đương trên Lucidchart.",
+      "file": "content/lessons/thuc-hanh/th-01-bpmn-drawio.md",
+      "updated": "2026-12-21",
+      "words": 1047
+    },
+    {
+      "id": "th-02",
+      "title": "Vẽ sơ đồ use case UML trên draw.io",
+      "type": "thuc-hanh",
+      "stage": 1,
+      "order": 2,
+      "topic": "Mô hình hóa",
+      "level": "Cơ bản",
+      "duration": "60 phút",
+      "tools": [
+        "Draw.io"
+      ],
+      "sources": [
+        "OMG",
+        "Tool"
+      ],
+      "tags": [
+        "use case",
+        "UML",
+        "draw.io",
+        "include",
+        "extend",
+        "actor"
+      ],
+      "summary": "Dùng thư viện UML của draw.io để vẽ actor, use case, ranh giới hệ thống và các quan hệ include, extend đúng chiều mũi tên cho ứng dụng ngân hàng số.",
+      "file": "content/lessons/thuc-hanh/th-02-use-case-drawio.md",
+      "updated": "2026-12-21",
+      "words": 740
+    },
+    {
+      "id": "th-03",
+      "title": "Jira: tạo dự án Scrum, viết epic và user story, chạy sprint",
+      "type": "thuc-hanh",
+      "stage": 1,
+      "order": 3,
+      "topic": "Công cụ quản lý yêu cầu",
+      "level": "Cơ bản",
+      "duration": "90 phút",
+      "tools": [
+        "Jira"
+      ],
+      "sources": [
+        "Tool",
+        "Scrum",
+        "BABOK"
+      ],
+      "tags": [
+        "Jira",
+        "backlog",
+        "sprint",
+        "epic",
+        "story",
+        "acceptance criteria"
+      ],
+      "summary": "Từng bước tạo dự án Scrum trên Jira Cloud, nhập epic và user story kèm acceptance criteria, sắp xếp backlog, tạo và bắt đầu sprint, theo dõi trên board.",
+      "file": "content/lessons/thuc-hanh/th-03-jira-scrum.md",
+      "updated": "2026-12-21",
+      "words": 777
+    },
+    {
+      "id": "th-04",
+      "title": "Confluence: viết trang yêu cầu sản phẩm và liên kết với Jira",
+      "type": "thuc-hanh",
+      "stage": 1,
+      "order": 4,
+      "topic": "Công cụ quản lý yêu cầu",
+      "level": "Cơ bản",
+      "duration": "60 phút",
+      "tools": [
+        "Confluence",
+        "Jira"
+      ],
+      "sources": [
+        "Tool",
+        "ISO"
+      ],
+      "tags": [
+        "Confluence",
+        "product requirements",
+        "template",
+        "Jira",
+        "tài liệu"
+      ],
+      "summary": "Tạo space, dùng mẫu Product Requirements có sẵn của Confluence, điền mục tiêu, giả định, bảng yêu cầu, chèn sơ đồ và liên kết story Jira; tổ chức cây trang cho tài liệu BA.",
+      "file": "content/lessons/thuc-hanh/th-04-confluence.md",
+      "updated": "2026-12-21",
+      "words": 731
+    },
+    {
+      "id": "th-05",
+      "title": "Vẽ wireframe màn hình trên Balsamiq và Figma",
+      "type": "thuc-hanh",
+      "stage": 1,
+      "order": 5,
+      "topic": "Thiết kế giao diện",
+      "level": "Cơ bản",
+      "duration": "90 phút",
+      "tools": [
+        "Balsamiq",
+        "Figma"
+      ],
+      "sources": [
+        "BABOK",
+        "Tool"
+      ],
+      "tags": [
+        "wireframe",
+        "mockup",
+        "prototype",
+        "Balsamiq",
+        "Figma",
+        "frame"
+      ],
+      "summary": "Phân biệt wireframe, mockup, prototype; vẽ 3 màn hình luồng OTP bằng Balsamiq, rồi dựng lại trên Figma với frame, auto layout và nối prototype bấm thử được.",
+      "file": "content/lessons/thuc-hanh/th-05-wireframe.md",
+      "updated": "2026-12-21",
+      "words": 812
+    },
+    {
+      "id": "th-06",
+      "title": "SQL cho BA qua dữ liệu giao dịch ngân hàng",
+      "type": "thuc-hanh",
+      "stage": 1,
+      "order": 6,
+      "topic": "Dữ liệu cho BA",
+      "level": "Cơ bản",
+      "duration": "90 phút",
+      "tools": [
+        "SQL"
+      ],
+      "sources": [
+        "W3S",
+        "ISO"
+      ],
+      "tags": [
+        "SQL",
+        "SELECT",
+        "JOIN",
+        "GROUP BY",
+        "CASE",
+        "kiểm tra dữ liệu"
+      ],
+      "summary": "Dựng một cơ sở dữ liệu ngân hàng nhỏ, rồi viết các câu SQL BA hay dùng để tự kiểm tra số liệu, trả lời câu hỏi nghiệp vụ và chuẩn bị dữ liệu cho UAT.",
+      "file": "content/lessons/thuc-hanh/th-06-sql-cho-ba.md",
+      "updated": "2026-12-21",
+      "words": 586
+    },
+    {
+      "id": "th-07",
+      "title": "Excel và Power BI: từ bảng giao dịch đến báo cáo đầu tiên",
+      "type": "thuc-hanh",
+      "stage": 1,
+      "order": 7,
+      "topic": "Dữ liệu cho BA",
+      "level": "Cơ bản",
+      "duration": "120 phút",
+      "tools": [
+        "Excel",
+        "Power BI"
+      ],
+      "sources": [
+        "Tool",
+        "W3S",
+        "BABOK"
+      ],
+      "tags": [
+        "Excel",
+        "PivotTable",
+        "XLOOKUP",
+        "Power BI",
+        "Power Query",
+        "DAX",
+        "dashboard",
+        "KPI"
+      ],
+      "summary": "Làm sạch và tổng hợp dữ liệu giao dịch bằng Excel (Table, XLOOKUP, COUNTIFS, PivotTable), rồi nạp vào Power BI Desktop, tạo measure DAX và dựng trang báo cáo KPI kênh số.",
+      "file": "content/lessons/thuc-hanh/th-07-excel-power-bi.md",
+      "updated": "2026-12-21",
+      "words": 950
+    },
+    {
+      "id": "th-08",
+      "title": "Dự án tổng hợp: bộ tài liệu BA cho tính năng mở tài khoản eKYC",
+      "type": "thuc-hanh",
+      "stage": 1,
+      "order": 8,
+      "topic": "Dự án portfolio",
+      "level": "Cơ bản",
+      "duration": "15–20 giờ",
+      "tools": [
+        "Draw.io",
+        "Jira",
+        "Confluence",
+        "Figma",
+        "SQL",
+        "Power BI"
+      ],
+      "sources": [
+        "BABOK",
+        "ISO",
+        "OMG",
+        "Scrum",
+        "NHNN"
+      ],
+      "tags": [
+        "portfolio",
+        "dự án",
+        "eKYC",
+        "BRD",
+        "SRS",
+        "BPMN",
+        "user story"
+      ],
+      "summary": "Ghép mọi bài Giai đoạn 1 thành một bộ tài liệu hoàn chỉnh cho tính năng mở tài khoản eKYC, theo 8 bước có tiêu chí chấm, để đưa vào CV và mang đi phỏng vấn.",
+      "file": "content/lessons/thuc-hanh/th-08-du-an-ekyc.md",
+      "updated": "2026-12-21",
+      "words": 846
+    },
+    {
+      "id": "th-09",
+      "title": "Dựng mẫu FSD chuẩn trên Word: heading đánh số, mục lục, chú thích, theo dõi sửa đổi",
+      "type": "thuc-hanh",
+      "stage": 1,
+      "order": 9,
+      "topic": "Cấu trúc tài liệu",
+      "level": "Cơ bản",
+      "duration": "90 phút",
+      "tools": [
+        "Word",
+        "Confluence"
+      ],
+      "sources": [
+        "Tool",
+        "ISO"
+      ],
+      "tags": [
+        "Word",
+        "template",
+        "heading",
+        "mục lục",
+        "caption",
+        "track changes",
+        "FSD"
+      ],
+      "summary": "Từng bước dựng một file mẫu FSD trên Microsoft Word với heading đánh số tự động, mục lục, bảng lặp tiêu đề, chú thích và tham chiếu chéo, đầu trang có phiên bản, theo dõi sửa đổi khi duyệt, rồi lưu thành template dùng lại.",
+      "file": "content/lessons/thuc-hanh/th-09-mau-fsd-word.md",
+      "updated": "2026-12-23",
+      "words": 1238
+    },
+    {
+      "id": "lt-17",
+      "title": "Phân tích hiện trạng, khoảng cách và nguyên nhân gốc",
+      "type": "ly-thuyet",
+      "stage": 2,
+      "order": 1,
+      "topic": "Phân tích chiến lược",
+      "level": "Trung cấp",
+      "duration": "60 phút",
+      "tools": [
+        "Draw.io",
+        "Excel"
+      ],
+      "sources": [
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "AS-IS",
+        "TO-BE",
+        "gap analysis",
+        "root cause",
+        "5 Whys",
+        "xương cá",
+        "phân tích hiện trạng"
+      ],
+      "summary": "Cách mô tả hiện trạng và trạng thái tương lai theo BABOK, lập bảng phân tích khoảng cách theo bốn chiều quy trình, con người, hệ thống, dữ liệu, và tìm nguyên nhân gốc bằng 5 Whys và sơ đồ xương cá.",
+      "file": "content/lessons/ly-thuyet/lt-17-hien-trang-gap-root-cause.md",
+      "updated": "2026-12-23",
+      "words": 1249
+    },
+    {
+      "id": "lt-18",
+      "title": "Xác định phạm vi, phân tích tác động và các hệ thống liên quan",
+      "type": "ly-thuyet",
+      "stage": 2,
+      "order": 2,
+      "topic": "Phân tích chiến lược",
+      "level": "Trung cấp",
+      "duration": "60 phút",
+      "tools": [
+        "Draw.io",
+        "Excel"
+      ],
+      "sources": [
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "phạm vi",
+        "scope",
+        "context diagram",
+        "impact analysis",
+        "phân tích tác động",
+        "interface",
+        "hệ thống liên quan"
+      ],
+      "summary": "Cách khoanh phạm vi bằng danh sách trong/ngoài và sơ đồ ngữ cảnh, phân tích tác động của một yêu cầu lên quy trình, hệ thống, dữ liệu, báo cáo, con người và quy định, và lập danh sách giao tiếp giữa các hệ thống.",
+      "file": "content/lessons/ly-thuyet/lt-18-pham-vi-tac-dong.md",
+      "updated": "2026-12-23",
+      "words": 1032
+    },
+    {
+      "id": "lt-19",
+      "title": "Phân tích quy tắc nghiệp vụ và bảng quyết định",
+      "type": "ly-thuyet",
+      "stage": 2,
+      "order": 3,
+      "topic": "Viết yêu cầu",
+      "level": "Trung cấp",
+      "duration": "60 phút",
+      "tools": [
+        "Excel"
+      ],
+      "sources": [
+        "BABOK",
+        "OMG"
+      ],
+      "tags": [
+        "business rule",
+        "quy tắc nghiệp vụ",
+        "decision table",
+        "bảng quyết định",
+        "DMN",
+        "cây quyết định"
+      ],
+      "summary": "Phân biệt quy tắc định nghĩa và quy tắc hành vi theo BABOK, cách viết quy tắc tách khỏi quy trình, và dùng bảng quyết định để mô tả các tổ hợp điều kiện phức tạp mà không bỏ sót trường hợp.",
+      "file": "content/lessons/ly-thuyet/lt-19-quy-tac-nghiep-vu.md",
+      "updated": "2026-12-23",
+      "words": 1166
+    },
+    {
+      "id": "lt-20",
+      "title": "Mô hình hóa dữ liệu cho BA: ERD, từ điển dữ liệu, ma trận CRUD",
+      "type": "ly-thuyet",
+      "stage": 2,
+      "order": 4,
+      "topic": "Dữ liệu cho BA",
+      "level": "Trung cấp",
+      "duration": "70 phút",
+      "tools": [
+        "Draw.io",
+        "Excel",
+        "SQL"
+      ],
+      "sources": [
+        "BABOK",
+        "ISO",
+        "—"
+      ],
+      "tags": [
+        "ERD",
+        "mô hình dữ liệu",
+        "thực thể",
+        "quan hệ",
+        "bản số",
+        "data dictionary",
+        "CRUD",
+        "chất lượng dữ liệu"
+      ],
+      "summary": "Ba mức mô hình dữ liệu, cách đọc và vẽ ERD với thực thể, thuộc tính, quan hệ và bản số, viết từ điển dữ liệu, lập ma trận CRUD giữa chức năng và dữ liệu, và các đặc tính chất lượng dữ liệu theo ISO/IEC 25012.",
+      "file": "content/lessons/ly-thuyet/lt-20-mo-hinh-du-lieu.md",
+      "updated": "2026-12-23",
+      "words": 1382
+    },
+    {
+      "id": "lt-21",
+      "title": "Tư vấn và đề xuất giải pháp: phương án, đánh giá, business case",
+      "type": "ly-thuyet",
+      "stage": 2,
+      "order": 5,
+      "topic": "Đề xuất giải pháp",
+      "level": "Trung cấp",
+      "duration": "70 phút",
+      "tools": [
+        "Excel",
+        "Word"
+      ],
+      "sources": [
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "design options",
+        "phương án giải pháp",
+        "decision analysis",
+        "ma trận trọng số",
+        "business case",
+        "ROI",
+        "hoàn vốn",
+        "đề xuất"
+      ],
+      "summary": "Cách đưa ra nhiều phương án giải pháp, đánh giá khả năng đáp ứng của hệ thống hiện hữu, so sánh bằng ma trận tiêu chí có trọng số, tính các chỉ số tài chính cơ bản, và viết một đề xuất hoặc business case thuyết phục.",
+      "file": "content/lessons/ly-thuyet/lt-21-de-xuat-phuong-an.md",
+      "updated": "2026-12-23",
+      "words": 1477
+    },
+    {
+      "id": "lt-22",
+      "title": "Tối ưu quy trình và nâng cao trải nghiệm khách hàng",
+      "type": "ly-thuyet",
+      "stage": 2,
+      "order": 6,
+      "topic": "Đề xuất giải pháp",
+      "level": "Trung cấp",
+      "duration": "65 phút",
+      "tools": [
+        "Draw.io",
+        "Excel"
+      ],
+      "sources": [
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "process analysis",
+        "lãng phí",
+        "Lean",
+        "customer journey map",
+        "hành trình khách hàng",
+        "NPS",
+        "CSAT",
+        "KPI"
+      ],
+      "summary": "Phân tích quy trình để tìm bước không tạo giá trị, điểm nghẽn và lãng phí; vẽ bản đồ hành trình khách hàng để thấy điểm đau; và chọn chỉ số đo hiệu quả vận hành và trải nghiệm khách hàng.",
+      "file": "content/lessons/ly-thuyet/lt-22-cai-tien-quy-trinh-cx.md",
+      "updated": "2026-12-23",
+      "words": 1507
+    },
+    {
+      "id": "lt-23",
+      "title": "Phối hợp với UI/UX và đội kỹ thuật: thiết kế, API, sơ đồ tuần tự",
+      "type": "ly-thuyet",
+      "stage": 2,
+      "order": 7,
+      "topic": "Làm việc với đội dự án",
+      "level": "Trung cấp",
+      "duration": "75 phút",
+      "tools": [
+        "Figma",
+        "Draw.io",
+        "Postman"
+      ],
+      "sources": [
+        "BABOK",
+        "OMG",
+        "IETF",
+        "—"
+      ],
+      "tags": [
+        "UI/UX",
+        "design review",
+        "heuristic",
+        "API",
+        "REST",
+        "JSON",
+        "HTTP",
+        "sequence diagram",
+        "tích hợp"
+      ],
+      "summary": "BA trao đổi gì với UI/UX và rà soát thiết kế theo tiêu chí nào; kiến thức API, REST, JSON, mã trạng thái HTTP đủ để đọc và viết yêu cầu tích hợp; vẽ sơ đồ tuần tự UML và mẫu đặc tả yêu cầu API cho BA.",
+      "file": "content/lessons/ly-thuyet/lt-23-lam-viec-uiux-ky-thuat.md",
+      "updated": "2026-12-23",
+      "words": 1634
+    },
+    {
+      "id": "lt-24",
+      "title": "Quản lý vòng đời yêu cầu: review, ưu tiên, thay đổi, phiên bản",
+      "type": "ly-thuyet",
+      "stage": 2,
+      "order": 8,
+      "topic": "Quản lý yêu cầu",
+      "level": "Trung cấp",
+      "duration": "70 phút",
+      "tools": [
+        "Jira",
+        "Confluence",
+        "Word"
+      ],
+      "sources": [
+        "BABOK",
+        "ISO",
+        "—"
+      ],
+      "tags": [
+        "requirements management",
+        "review",
+        "ưu tiên",
+        "MoSCoW",
+        "change request",
+        "baseline",
+        "truy vết",
+        "phê duyệt",
+        "phiên bản"
+      ],
+      "summary": "Năm task quản lý vòng đời yêu cầu theo BABOK, các hình thức review tài liệu, cách ưu tiên hóa bằng MoSCoW và các tiêu chí khác, quy trình xử lý yêu cầu thay đổi, baseline và quản lý phiên bản tài liệu.",
+      "file": "content/lessons/ly-thuyet/lt-24-quan-ly-vong-doi-yeu-cau.md",
+      "updated": "2026-12-23",
+      "words": 1387
+    },
+    {
+      "id": "lt-25",
+      "title": "Sản phẩm, dịch vụ và quy trình nghiệp vụ ngân hàng bán lẻ cho BA",
+      "type": "ly-thuyet",
+      "stage": 2,
+      "order": 9,
+      "topic": "Domain ngân hàng",
+      "level": "Trung cấp",
+      "duration": "80 phút",
+      "tools": [],
+      "sources": [
+        "NHNN",
+        "PCI",
+        "BABOK",
+        "—"
+      ],
+      "tags": [
+        "tiền gửi",
+        "tiết kiệm",
+        "cho vay",
+        "quy trình tín dụng",
+        "thẻ",
+        "cấp phép",
+        "bù trừ",
+        "quyết toán",
+        "tra soát",
+        "thanh toán"
+      ],
+      "summary": "Bốn nhóm sản phẩm chính của ngân hàng bán lẻ (tiền gửi, cho vay, thẻ, thanh toán), vòng đời và quy trình nghiệp vụ của từng nhóm, các bên tham gia, những văn bản pháp luật chính chi phối, và những yêu cầu BA thường gặp với mỗi nhóm.",
+      "file": "content/lessons/ly-thuyet/lt-25-san-pham-quy-trinh-ngan-hang.md",
+      "updated": "2026-12-23",
+      "words": 1658
+    },
+    {
+      "id": "lt-26",
+      "title": "Công cụ quản lý yêu cầu: chức năng cần có, các loại công cụ và cách tổ chức",
+      "type": "ly-thuyet",
+      "stage": 2,
+      "order": 10,
+      "topic": "Công cụ quản lý yêu cầu",
+      "level": "Trung cấp",
+      "duration": "60 phút",
+      "tools": [
+        "Jira",
+        "Confluence",
+        "Excel"
+      ],
+      "sources": [
+        "BABOK",
+        "ISO",
+        "Tool",
+        "—"
+      ],
+      "tags": [
+        "requirements management tool",
+        "thuộc tính yêu cầu",
+        "Jira",
+        "Confluence",
+        "Azure DevOps",
+        "DOORS",
+        "Jama",
+        "kho yêu cầu"
+      ],
+      "summary": "Một công cụ quản lý yêu cầu cần làm được những gì, các thuộc tính yêu cầu theo BABOK và ISO/IEC/IEEE 29148, so sánh các nhóm công cụ phổ biến (Jira và Confluence, Azure DevOps, công cụ chuyên dụng, Excel), và cách tổ chức kho yêu cầu để dễ tìm, dễ truy vết.",
+      "file": "content/lessons/ly-thuyet/lt-26-cong-cu-quan-ly-yeu-cau.md",
+      "updated": "2026-12-24",
+      "words": 1461
+    },
+    {
+      "id": "th-10",
+      "title": "Jira cho BA nâng cao: trường tùy chỉnh, workflow duyệt yêu cầu, liên kết, JQL, dashboard",
+      "type": "thuc-hanh",
+      "stage": 2,
+      "order": 1,
+      "topic": "Công cụ quản lý yêu cầu",
+      "level": "Trung cấp",
+      "duration": "120 phút",
+      "tools": [
+        "Jira"
+      ],
+      "sources": [
+        "Tool",
+        "BABOK"
+      ],
+      "tags": [
+        "Jira",
+        "custom field",
+        "workflow",
+        "status",
+        "liên kết",
+        "JQL",
+        "filter",
+        "dashboard",
+        "release"
+      ],
+      "summary": "Cấu hình một space Jira để quản lý yêu cầu thay vì chỉ theo dõi việc: thêm trường thuộc tính yêu cầu, dựng workflow có bước review và duyệt, dùng liên kết work item, components và releases, viết JQL thường dùng, lưu bộ lọc và dựng dashboard theo dõi yêu cầu.",
+      "file": "content/lessons/thuc-hanh/th-10-jira-nang-cao.md",
+      "updated": "2026-12-24",
+      "words": 1347
+    },
+    {
+      "id": "th-11",
+      "title": "Confluence nâng cao: kho tài liệu yêu cầu có mục lục tự động, nhật ký quyết định, review",
+      "type": "thuc-hanh",
+      "stage": 2,
+      "order": 2,
+      "topic": "Công cụ quản lý yêu cầu",
+      "level": "Trung cấp",
+      "duration": "120 phút",
+      "tools": [
+        "Confluence",
+        "Jira"
+      ],
+      "sources": [
+        "Tool",
+        "BABOK"
+      ],
+      "tags": [
+        "Confluence",
+        "page properties",
+        "page properties report",
+        "template",
+        "label",
+        "decision log",
+        "Jira macro",
+        "page history"
+      ],
+      "summary": "Biến space Confluence thành kho yêu cầu có tổ chức: tự làm template trang yêu cầu, dùng Page Properties và Page Properties Report để có bảng tổng hợp tự cập nhật, nhúng danh sách Jira bằng JQL, ghi nhật ký quyết định và biên bản họp, review bằng bình luận, so sánh phiên bản và xuất tài liệu.",
+      "file": "content/lessons/thuc-hanh/th-11-confluence-kho-yeu-cau.md",
+      "updated": "2026-12-24",
+      "words": 1196
+    },
+    {
+      "id": "th-12",
+      "title": "Truy vết yêu cầu: xuất dữ liệu Jira và dựng ma trận truy vết trên Excel",
+      "type": "thuc-hanh",
+      "stage": 2,
+      "order": 3,
+      "topic": "Công cụ quản lý yêu cầu",
+      "level": "Trung cấp",
+      "duration": "120 phút",
+      "tools": [
+        "Jira",
+        "Excel"
+      ],
+      "sources": [
+        "Tool",
+        "BABOK",
+        "ISO",
+        "—"
+      ],
+      "tags": [
+        "RTM",
+        "ma trận truy vết",
+        "traceability",
+        "xuất CSV",
+        "Excel",
+        "COUNTIFS",
+        "XLOOKUP",
+        "độ phủ kiểm thử",
+        "sổ yêu cầu"
+      ],
+      "summary": "Dựng ma trận truy vết yêu cầu (RTM) từ yêu cầu kinh doanh tới story, màn hình và ca kiểm thử; xuất dữ liệu từ Jira ra Excel đúng cách, ghép bằng XLOOKUP, tính độ phủ, tìm yêu cầu bị bỏ sót; và cách giữ một sổ yêu cầu bằng Excel khi đơn vị chưa có công cụ.",
+      "file": "content/lessons/thuc-hanh/th-12-truy-vet-rtm.md",
+      "updated": "2026-12-24",
+      "words": 1186
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "note": "Bảng ký hiệu nguồn. Mỗi bài học ghi ký hiệu ở trường sources; trang Nguồn chuẩn đọc từ file này.",
+  "sources": [
+    {
+      "code": "BABOK",
+      "name": "BABOK Guide v3 của IIBA",
+      "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/"
+    },
+    {
+      "code": "Scrum",
+      "name": "Scrum Guide 2020 (Ken Schwaber, Jeff Sutherland)",
+      "url": "https://scrumguides.org/scrum-guide.html"
+    },
+    {
+      "code": "ISTQB",
+      "name": "Giáo trình ISTQB Certified Tester Foundation Level",
+      "url": "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    },
+    {
+      "code": "OMG",
+      "name": "Đặc tả BPMN 2.0 hoặc UML 2.5 của Object Management Group",
+      "url": "https://www.omg.org/spec/BPMN/2.0.2/"
+    },
+    {
+      "code": "ISO",
+      "name": "Tiêu chuẩn ISO hoặc ISO/IEC/IEEE liên quan",
+      "url": "https://www.iso.org/standard/72089.html"
+    },
+    {
+      "code": "TOGAF",
+      "name": "Khung kiến trúc doanh nghiệp của The Open Group",
+      "url": "https://www.opengroup.org/togaf"
+    },
+    {
+      "code": "HL7",
+      "name": "Chuẩn trao đổi dữ liệu y tế của HL7 International (HL7 v2, FHIR)",
+      "url": "https://www.hl7.org/fhir/"
+    },
+    {
+      "code": "WHO",
+      "name": "Bảng phân loại của Tổ chức Y tế Thế giới",
+      "url": "https://icd.who.int/"
+    },
+    {
+      "code": "ICC",
+      "name": "Incoterms của Phòng Thương mại Quốc tế",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+    },
+    {
+      "code": "GS1",
+      "name": "Bộ tiêu chuẩn định danh hàng hóa toàn cầu của GS1",
+      "url": "https://www.gs1.org/standards"
+    },
+    {
+      "code": "NHNN",
+      "name": "Văn bản của Ngân hàng Nhà nước / pháp luật ngân hàng Việt Nam",
+      "url": "https://www.sbv.gov.vn/"
+    },
+    {
+      "code": "Basel",
+      "name": "Bộ khung của Ủy ban Basel về Giám sát Ngân hàng",
+      "url": "https://www.bis.org/bcbs/"
+    },
+    {
+      "code": "PCI",
+      "name": "PCI DSS của Hội đồng Tiêu chuẩn Bảo mật Ngành thẻ",
+      "url": "https://www.pcisecuritystandards.org/"
+    },
+    {
+      "code": "Agile",
+      "name": "Tuyên ngôn phát triển phần mềm linh hoạt (Agile Manifesto, 2001)",
+      "url": "https://agilemanifesto.org/iso/vi/manifesto.html",
+      "added": true
+    },
+    {
+      "code": "Kanban",
+      "name": "The Kanban Guide (Daniel Vacanti, John Coleman)",
+      "url": "https://kanbanguides.org/",
+      "added": true
+    },
+    {
+      "code": "W3S",
+      "name": "W3Schools (bài hướng dẫn SQL, Excel)",
+      "url": "https://www.w3schools.com/sql/",
+      "added": true
+    },
+    {
+      "code": "Tool",
+      "name": "Tài liệu chính thức của nhà phát triển công cụ (draw.io, Lucid, Atlassian, Balsamiq, Figma, Microsoft)",
+      "url": "https://www.drawio.com/docs/",
+      "added": true
+    },
+    {
+      "code": "IETF",
+      "name": "Tiêu chuẩn Internet của IETF (các RFC về HTTP, JSON)",
+      "url": "https://www.rfc-editor.org/",
+      "added": true
+    },
+    {
+      "code": "—",
+      "name": "Thuật ngữ thông dụng trong ngành, không thuộc một tiêu chuẩn cụ thể",
+      "url": ""
+    }
+  ]
+}
